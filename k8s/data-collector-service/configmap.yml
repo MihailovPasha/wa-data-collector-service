@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: data-collector-service-config
+  namespace: lissa-fit
+data:
+  KAFKA_BOOTSTRAP_SERVERS: "wa-kafka:9092"
+  REDIS_HOST: "wa-redis"
+  REDIS_PORT: "6379"
+  REDIS_TIMEOUT: "5s"
+  SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_TRUSTED_PACKAGES: "*"
+  SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_VALUE_DEFAULT_TYPE: "org.wa.data.collector.service.model.HealthRawData"
+  SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_TYPE_MAPPING: "healthRaw:org.wa.data.collector.service.model.HealthRawData"
+  SPRING_KAFKA_PRODUCER_PROPERTIES_SPRING_JSON_ADD_TYPE_HEADERS: "false"
+  SPRING_KAFKA_PRODUCER_PROPERTIES_SPRING_JSON_TYPE_MAPPING: "healthRaw:org.wa.data.collector.service.model.HealthRawData"
